@@ -7,6 +7,9 @@
 // tool down with it.
 
 const KEYS = [
+  // round 17 (2026-12-26): Collection - Encore
+  'stegosaur', 'bellstrike', 'switchback', 'shoebill', 'dormouse',
+  'rackfocus', 'highdive', 'deepwell', 'magpie', 'puffball',
   // round 15 (2026-10-18): 6 more faces
   'jenga', 'selectric', 'pez', 'newton', 'scissors', 'bubblegum',
   // round 14 (2026-10-18): 10 more faces

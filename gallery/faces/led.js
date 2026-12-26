@@ -4,8 +4,8 @@
 // gets only a handful of WebGL contexts, so every LED face in a worker shares
 // one: each face has its own renderer (programs, textures, scene) on that
 // context, draws into the corner of one shared canvas, and copies the result
-// onto its own 2D canvas. Without WebGL2, or when blending opal light spots
-// is too slow in software WebGL, it uses the skill's CPU renderer.
+// onto its own 2D canvas. The skill's CPU renderer handles missing WebGL2,
+// SwiftShader and slow opal blending.
 
 import { runner, DESIGNS } from '../lazy/led.js';
 import { renderFrame, frameSize } from '../../skills/ws2812-clock/sim/js/render.js';
@@ -21,7 +21,11 @@ function sharedGL() {
   if (shared === undefined) {
     const canvas = new OffscreenCanvas(64, 64);
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false });
-    shared = gl && gl.getExtension('EXT_color_buffer_float') ? { canvas, gl } : null;
+    // SwiftShader rasterises even the unlit quads in software. Drawing
+    // the lit LEDs directly avoids that work and the readback to 2D.
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    const software = info && /SwiftShader/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+    shared = gl && !software && gl.getExtension('EXT_color_buffer_float') ? { canvas, gl } : null;
   }
   return shared;
 }
@@ -62,7 +66,11 @@ export async function make(key, file, opts, canvas) {
     const surface = o.look ?? look.look ?? 'bare';
     const limited = surface === 'opal' && compactOpal;
     drawGL = !!gl && !limited;
-    let scale = Math.min(o.scale, drawGL ? GL_MAX_SCALE : CPU_MAX_SCALE);
+    // Keep individual dies visible on a small board when zoomed in,
+    // without increasing the existing scale limit for larger arrays.
+    const mm = frameSize(run.layout, { scale: 1 });
+    const cpuLimit = Math.max(CPU_MAX_SCALE, 480 / Math.max(mm.width, mm.height));
+    let scale = Math.min(o.scale, drawGL ? GL_MAX_SCALE : cpuLimit);
     if (limited) {
       // The sheet spreads a point of light over several millimetres. Keep
       // the software image near 220 px on small boards and at least two

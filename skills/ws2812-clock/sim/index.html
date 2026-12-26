@@ -21,7 +21,7 @@
   <label>Design <select id="design"></select></label>
   <label>Layout <select id="layout"></select></label>
   <label>Look <select id="look"><option>bare</option><option>smoke</option><option>opal</option></select></label>
-  <label>Gap mm <input id="gap" type="number" min="1" max="40" step="1" value="8" style="width:4em"></label>
+  <label>Gap mm <input id="gap" type="number" min="0" max="40" step="any" value="8" style="width:4em"></label>
   <label>Room <select id="room"><option>dark</option><option>lit</option></select></label>
   <label>Night <select id="night"><option>auto</option><option>off</option><option>on</option></select></label>
   <label>Speed <select id="speed"><option value="1">1x</option><option value="10">10x</option><option value="60">60x</option></select></label>
@@ -55,7 +55,7 @@ function fillLayouts(first) {
   if (first && keys.includes(q.get('layout'))) $('layout').value = q.get('layout');
   const look = typeof d.look === 'object' ? d.look : { look: d.look ?? 'bare' };
   $('look').value = (first && q.get('look')) || look.look;
-  $('gap').value = (first && q.get('gap')) || look.gap || 8;
+  $('gap').value = (first && q.get('gap')) || (look.gap ?? 8);
 }
 
 let run, speed = 1, simT = 0, lastWall = performance.now(), anchor = q.get('clock') ? dateFor(q.get('clock')) : new Date(), scene = null;

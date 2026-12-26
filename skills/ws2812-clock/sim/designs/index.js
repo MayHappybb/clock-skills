@@ -6,6 +6,13 @@
 // every tool down with it.
 
 const KEYS = [
+  // Festival (2026-12-26): Collection - Festival
+  'firecrest', 'rosewindow', 'motel', 'crownjewel', 'glowworm',
+  'carwash', 'torii', 'brazier', 'bakery', 'pocket',
+  'stoat', 'merrygo', 'scarab', 'lionfish', 'greengrocer',
+  'sextant', 'giraffe', 'chopshop', 'yoyo', 'tollbooth',
+  'seeds', 'vineyard', 'knucklebones', 'nightferry', 'puffer',
+  'hurdles', 'irisgarden', 'leyden', 'voyager', 'weathervane',
   // round 11 (2026-10-18): 6 more HUB75 faces
   'campfire', 'grandprix', 'graffiti', 'pachinko', 'watercolor', 'jukebox',
   // round 10 (2026-10-18): 10 more HUB75 faces

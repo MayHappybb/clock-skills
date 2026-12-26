@@ -7,6 +7,13 @@
 // tool down with it.
 
 const KEYS = [
+  // Festival (2026-12-26): Collection - Festival
+  'walrus', 'railfan', 'anglerfish', 'clarinet', 'mousetrap',
+  'sealions', 'halfpipe', 'whiskers', 'charmer', 'pneumatic',
+  'limbo', 'birdcage', 'linocut', 'drydock', 'windup',
+  'peapod', 'spanner', 'brushfox', 'mooring', 'porcupine',
+  'monument', 'tumbleweed', 'meteorite', 'sugarcane', 'shoal',
+  'mushroom', 'handdrill', 'sawtooth', 'wingwalk', 'sonogram',
   // round 15 (2026-10-18): 6 more faces
   'jenga', 'selectric', 'pez', 'newton', 'scissors', 'bubblegum',
   // round 14 (2026-10-18): 10 more faces

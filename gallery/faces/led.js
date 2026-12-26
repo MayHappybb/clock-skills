@@ -4,7 +4,8 @@
 // gets only a handful of WebGL contexts, so every LED face in a worker shares
 // one: each face has its own renderer (programs, textures, scene) on that
 // context, draws into the corner of one shared canvas, and copies the result
-// onto its own 2D canvas. Without WebGL2 it falls back to the CPU renderer.
+// onto its own 2D canvas. Without WebGL2, or when blending opal light spots
+// is too slow in software WebGL, it uses the skill's CPU renderer.
 
 import { runner, DESIGNS } from '../lazy/led.js';
 import { renderFrame, frameSize } from '../../skills/ws2812-clock/sim/js/render.js';
@@ -45,6 +46,7 @@ export async function make(key, file, opts, canvas) {
   const design = await loadDesign(DESIGNS, DESIGN_DIR, key, file);
   const ctx = canvas.getContext('2d');
   const gl = glRenderer();
+  let drawGL = !!gl, compactOpal = false, slowDraws = 0;
   let o = { scale: 3, layout: undefined, look: undefined, gap: undefined, room: 'dark', night: 'auto' };
   let run = null, scene = null, date0 = null, lastK = null, gen = null;
 
@@ -57,11 +59,26 @@ export async function make(key, file, opts, canvas) {
   function setScene() {
     if (!run) return;
     const look = typeof design.look === 'object' ? design.look : { look: design.look ?? 'bare' };
-    const scale = Math.min(o.scale, gl ? GL_MAX_SCALE : CPU_MAX_SCALE);
-    scene = { look: o.look ?? look.look ?? 'bare', gap: Number(o.gap ?? look.gap ?? 8), room: o.room, scale };
-    const size = gl ? gl.setScene(run.layout, scene) : frameSize(run.layout, scene);
+    const surface = o.look ?? look.look ?? 'bare';
+    const limited = surface === 'opal' && compactOpal;
+    drawGL = !!gl && !limited;
+    let scale = Math.min(o.scale, drawGL ? GL_MAX_SCALE : CPU_MAX_SCALE);
+    if (limited) {
+      // The sheet spreads a point of light over several millimetres. Keep
+      // the software image near 220 px on small boards and at least two
+      // samples per 2 mm HUB75 pitch when the display area allows it.
+      const { w, h } = run.layout.bbox;
+      scale = Math.min(scale, Math.max(1, 220 / Math.max(w, h)));
+    }
+    scene = { look: surface, gap: Number(o.gap ?? look.gap ?? 8), room: o.room, scale };
+    const size = drawGL ? gl.setScene(run.layout, scene) : frameSize(run.layout, scene);
     if (canvas.width !== size.width || canvas.height !== size.height) { canvas.width = size.width; canvas.height = size.height; }
     lastK = null;
+  }
+
+  function drawSoftware(duty) {
+    const img = renderFrame(run.layout, duty, scene);
+    ctx.putImageData(new ImageData(img.rgba, img.width, img.height), 0, 0);
   }
 
   function configure(next) {
@@ -84,13 +101,21 @@ export async function make(key, file, opts, canvas) {
       if (k === lastK) return false;
       lastK = k;
       const f = run.at(k / run.fps);
-      if (gl) {
+      const start = performance.now();
+      if (drawGL) {
         gl.draw(f.duty);
         const { w, h } = gl.stand;
         ctx.drawImage(gl.S.canvas, 0, gl.S.canvas.height - h, w, h, 0, 0, w, h);
-      } else {
-        const img = renderFrame(run.layout, f.duty, scene);
-        ctx.putImageData(new ImageData(img.rgba, img.width, img.height), 0, 0);
+      } else drawSoftware(f.duty);
+
+      // Software WebGL can spend almost a second blending overlapping light
+      // spots. Time only the renderer and ignore a lone shader compile.
+      slowDraws = !compactOpal && scene.look === 'opal' && performance.now() - start > 60 ? slowDraws + 1 : 0;
+      if (slowDraws >= 3) {
+        compactOpal = true;
+        setScene();
+        drawSoftware(f.duty);  // resizing clears the canvas, even while paused
+        lastK = k;
       }
       return true;
     },

@@ -6,6 +6,9 @@
 // every tool down with it.
 
 const KEYS = [
+  // round 13 (2026-12-26): Collection - Encore
+  'quasar', 'puffin', 'tapshoes', 'windfarm', 'atomizer',
+  'sundew', 'rhombus', 'pangolin', 'fiddler', 'belltent',
   // round 11 (2026-10-18): 6 more HUB75 faces
   'campfire', 'grandprix', 'graffiti', 'pachinko', 'watercolor', 'jukebox',
   // round 10 (2026-10-18): 10 more HUB75 faces

@@ -220,7 +220,69 @@ import classic from './classic.js';
 import specimen from './specimen.js';
 import testcard from './testcard.js';
 
+import fennec from './fennec.js';
+import agate from './agate.js';
+import downhill from './downhill.js';
+import paravion from './paravion.js';
+import tidepool from './tidepool.js';
+import jackal from './jackal.js';
+import royalbox from './royalbox.js';
+import sumi from './sumi.js';
+import lenticular from './lenticular.js';
+import foley from './foley.js';
+import terrazzo from './terrazzo.js';
+import mantadive from './mantadive.js';
+import crosswalk from './crosswalk.js';
+import pricklypear from './pricklypear.js';
+import vellum from './vellum.js';
+import freestyle from './freestyle.js';
+import terrarium from './terrarium.js';
+import soapbox from './soapbox.js';
+import highwire from './highwire.js';
+import saltpans from './saltpans.js';
+import teakettle from './teakettle.js';
+import redshift from './redshift.js';
+import bookmobile from './bookmobile.js';
+import semaphore from './semaphore.js';
+import enamelpin from './enamelpin.js';
+import sunprint from './sunprint.js';
+import balloonist from './balloonist.js';
+import stereoview from './stereoview.js';
+import bowyer from './bowyer.js';
+import sherbet from './sherbet.js';
+
 export default {
+  // Festival (2026-12-26): Collection - Festival
+  fennec,
+  agate,
+  downhill,
+  paravion,
+  tidepool,
+  jackal,
+  royalbox,
+  sumi,
+  lenticular,
+  foley,
+  terrazzo,
+  mantadive,
+  crosswalk,
+  pricklypear,
+  vellum,
+  freestyle,
+  terrarium,
+  soapbox,
+  highwire,
+  saltpans,
+  teakettle,
+  redshift,
+  bookmobile,
+  semaphore,
+  enamelpin,
+  sunprint,
+  balloonist,
+  stereoview,
+  bowyer,
+  sherbet,
   // round 19
   dollbed,
   dollduet,

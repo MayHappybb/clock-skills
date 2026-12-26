@@ -7,6 +7,13 @@
 // tool down with it.
 
 const KEYS = [
+  // Festival (2026-12-26): Collection - Festival
+  'squirrel', 'springbok', 'rickshaw', 'tightrope', 'shavedice',
+  'peppermill', 'ringtoss', 'canallock', 'bento', 'paperwasp',
+  'gecko', 'pinking', 'typeslug', 'mailbag', 'sumo',
+  'curling', 'bellows', 'cress', 'skittles', 'bamboo',
+  'honeybear', 'ricefield', 'windsock', 'vaultpole', 'cobbler',
+  'pulley', 'breadvan', 'matchbox', 'pileup', 'tiltyard',
   // round 2026-10-18b: 6 more faces
   'clawgame', 'lemmings', 'fireman', 'knitting', 'pinball', 'stamper',
   // round 2026-10-18: 10 more faces

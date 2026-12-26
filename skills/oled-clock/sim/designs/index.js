@@ -7,6 +7,9 @@
 // tool down with it.
 
 const KEYS = [
+  // round 16 (2026-12-26): Collection - First Light
+  'highline', 'trunkcall', 'wheelie', 'bluehour', 'silkmoth',
+  'crosswind', 'hatchery', 'whitecaps', 'umbra', 'footlights',
   // round 15 (2026-10-18): 6 more faces
   'jenga', 'selectric', 'pez', 'newton', 'scissors', 'bubblegum',
   // round 14 (2026-10-18): 10 more faces

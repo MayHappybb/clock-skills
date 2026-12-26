@@ -1,5 +1,17 @@
 // Every design, by key. Add yours here.
 
+// round 20 (2026-12-26): Collection - First Light
+import matchpoint from './matchpoint.js';
+import inkpool from './inkpool.js';
+import xiaolong from './xiaolong.js';
+import meridian from './meridian.js';
+import gallop from './gallop.js';
+import perch from './perch.js';
+import cathodes from './cathodes.js';
+import fruitbat from './fruitbat.js';
+import broadside from './broadside.js';
+import summit from './summit.js';
+
 // round 1 (2026-10-10), 60 fps
 import shanshui from './shanshui.js';
 import jelly from './jelly.js';
@@ -221,6 +233,17 @@ import specimen from './specimen.js';
 import testcard from './testcard.js';
 
 export default {
+  // round 20
+  matchpoint,
+  inkpool,
+  xiaolong,
+  meridian,
+  gallop,
+  perch,
+  cathodes,
+  fruitbat,
+  broadside,
+  summit,
   // round 19
   dollbed,
   dollduet,

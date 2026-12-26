@@ -1,5 +1,17 @@
 // Every design, by key. Add yours here.
 
+// round 21 (2026-12-26): Collection - Encore
+import tigerlily from './tigerlily.js';
+import thunderhead from './thunderhead.js';
+import opals from './opals.js';
+import riso from './riso.js';
+import airlock from './airlock.js';
+import redpanda from './redpanda.js';
+import cloisonne from './cloisonne.js';
+import skyscraper from './skyscraper.js';
+import yumcha from './yumcha.js';
+import frillneck from './frillneck.js';
+
 // round 1 (2026-10-10), 60 fps
 import shanshui from './shanshui.js';
 import jelly from './jelly.js';
@@ -221,6 +233,17 @@ import specimen from './specimen.js';
 import testcard from './testcard.js';
 
 export default {
+  // round 21
+  tigerlily,
+  thunderhead,
+  opals,
+  riso,
+  airlock,
+  redpanda,
+  cloisonne,
+  skyscraper,
+  yumcha,
+  frillneck,
   // round 19
   dollbed,
   dollduet,

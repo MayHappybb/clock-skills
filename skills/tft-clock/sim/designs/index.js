@@ -1,5 +1,61 @@
 // Every design, by key. Add yours here.
 
+// Festival (2026-12-26): Collection - Festival
+import fennec from './fennec.js';
+import agate from './agate.js';
+import downhill from './downhill.js';
+import paravion from './paravion.js';
+import tidepool from './tidepool.js';
+import jackal from './jackal.js';
+import royalbox from './royalbox.js';
+import sumi from './sumi.js';
+import lenticular from './lenticular.js';
+import foley from './foley.js';
+import terrazzo from './terrazzo.js';
+import mantadive from './mantadive.js';
+import crosswalk from './crosswalk.js';
+import pricklypear from './pricklypear.js';
+import vellum from './vellum.js';
+import freestyle from './freestyle.js';
+import terrarium from './terrarium.js';
+import soapbox from './soapbox.js';
+import highwire from './highwire.js';
+import saltpans from './saltpans.js';
+import teakettle from './teakettle.js';
+import redshift from './redshift.js';
+import bookmobile from './bookmobile.js';
+import semaphore from './semaphore.js';
+import enamelpin from './enamelpin.js';
+import sunprint from './sunprint.js';
+import balloonist from './balloonist.js';
+import stereoview from './stereoview.js';
+import bowyer from './bowyer.js';
+import sherbet from './sherbet.js';
+
+// round 21 (2026-12-26): Collection - Encore
+import tigerlily from './tigerlily.js';
+import thunderhead from './thunderhead.js';
+import opals from './opals.js';
+import riso from './riso.js';
+import airlock from './airlock.js';
+import redpanda from './redpanda.js';
+import cloisonne from './cloisonne.js';
+import skyscraper from './skyscraper.js';
+import yumcha from './yumcha.js';
+import frillneck from './frillneck.js';
+
+// round 20 (2026-12-26): Collection - First Light
+import matchpoint from './matchpoint.js';
+import inkpool from './inkpool.js';
+import xiaolong from './xiaolong.js';
+import meridian from './meridian.js';
+import gallop from './gallop.js';
+import perch from './perch.js';
+import cathodes from './cathodes.js';
+import fruitbat from './fruitbat.js';
+import broadside from './broadside.js';
+import summit from './summit.js';
+
 // round 1 (2026-10-10), 60 fps
 import shanshui from './shanshui.js';
 import jelly from './jelly.js';
@@ -220,39 +276,8 @@ import classic from './classic.js';
 import specimen from './specimen.js';
 import testcard from './testcard.js';
 
-import fennec from './fennec.js';
-import agate from './agate.js';
-import downhill from './downhill.js';
-import paravion from './paravion.js';
-import tidepool from './tidepool.js';
-import jackal from './jackal.js';
-import royalbox from './royalbox.js';
-import sumi from './sumi.js';
-import lenticular from './lenticular.js';
-import foley from './foley.js';
-import terrazzo from './terrazzo.js';
-import mantadive from './mantadive.js';
-import crosswalk from './crosswalk.js';
-import pricklypear from './pricklypear.js';
-import vellum from './vellum.js';
-import freestyle from './freestyle.js';
-import terrarium from './terrarium.js';
-import soapbox from './soapbox.js';
-import highwire from './highwire.js';
-import saltpans from './saltpans.js';
-import teakettle from './teakettle.js';
-import redshift from './redshift.js';
-import bookmobile from './bookmobile.js';
-import semaphore from './semaphore.js';
-import enamelpin from './enamelpin.js';
-import sunprint from './sunprint.js';
-import balloonist from './balloonist.js';
-import stereoview from './stereoview.js';
-import bowyer from './bowyer.js';
-import sherbet from './sherbet.js';
-
 export default {
-  // Festival (2026-12-26): Collection - Festival
+  // Festival
   fennec,
   agate,
   downhill,
@@ -283,6 +308,28 @@ export default {
   stereoview,
   bowyer,
   sherbet,
+  // round 21
+  tigerlily,
+  thunderhead,
+  opals,
+  riso,
+  airlock,
+  redpanda,
+  cloisonne,
+  skyscraper,
+  yumcha,
+  frillneck,
+  // round 20
+  matchpoint,
+  inkpool,
+  xiaolong,
+  meridian,
+  gallop,
+  perch,
+  cathodes,
+  fruitbat,
+  broadside,
+  summit,
   // round 19
   dollbed,
   dollduet,

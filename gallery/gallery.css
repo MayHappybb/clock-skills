@@ -108,6 +108,10 @@ main { padding: 0 32px 120px; max-width: 1360px; margin: 0 auto; }
 .intro h1 { font: 700 54px/1.05 var(--hand); margin: 0 0 18px; position: relative; display: inline-block; }
 .intro p { font-size: 18px; line-height: 1.75; margin: 0; max-width: 64ch; }
 
+.intro .collections { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; }
+.collections a { font: 700 21px/1.45 var(--hand); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.collections a:hover { background: var(--mark); }
+
 .hall { padding-top: 56px; }
 .hall-head { max-width: 68ch; margin-bottom: 22px; }
 .hall-head h2 { font: 700 36px/1.15 var(--hand); margin: 0 0 6px; position: relative; display: inline-block; }

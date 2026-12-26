@@ -10,6 +10,9 @@ const KEYS = [
   // Encore (2026-12-26): Collection - Encore
   'venetian', 'shellswap', 'waffleiron', 'concertina', 'portcullis',
   'paradrop', 'photofix', 'relayrace', 'horseshoe', 'woodpecker',
+  // round 2026-12-26: Collection - First Light
+  'firstlight', 'twitwoo', 'rallypoint', 'longdog', 'akari',
+  'drawspan', 'jellybells', 'airmail', 'chainring', 'handlebar',
   // round 2026-10-18b: 6 more faces
   'clawgame', 'lemmings', 'fireman', 'knitting', 'pinball', 'stamper',
   // round 2026-10-18: 10 more faces

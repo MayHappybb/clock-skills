@@ -246,7 +246,43 @@ const roundText = (r) => {
   return date ? `${label}, ${date}` : label;
 };
 const designFile = (face) => (version ? `${face.file}?v=${version}` : face.file);
-const faceUrl = (hall, face) => `?face=${hall.id}/${encodeURIComponent(face.key)}`;
+// A collection is a set of rounds across displays. Keep its URL stable
+// when other rounds are added, and carry it through focus and back.
+let collection = '';
+const faceUrl = (hall, face) => `?face=${hall.id}/${encodeURIComponent(face.key)}${collection ? '&collection=' + collection : ''}`;
+
+function selectCollection(all) {
+  const sets = new Map();
+  const tag = 'Collection - ';
+  const byFace = new Map();
+  for (const hall of all) for (const face of hall.faces) {
+    const note = face.round?.note;
+    if (!note?.startsWith(tag)) continue;
+    const name = note.slice(tag.length).trim();
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!slug) continue;
+    if (!sets.has(slug)) sets.set(slug, { name, count: 0 });
+    sets.get(slug).count++;
+    byFace.set(face, slug);
+  }
+  const requested = q.get('collection');
+  if (sets.has(requested)) collection = requested;
+  const list = el('p', { className: 'collections' });
+  if (collection) {
+    const title = sets.get(collection).name;
+    $('intro-title').textContent = title;
+    document.title = `${title} · ${document.title}`;
+    list.append(el('a', { href: './', textContent: 'All clock faces' }));
+  } else {
+    for (const [slug, { name, count }] of sets) {
+      list.append(el('a', { href: `?collection=${slug}`, textContent: `${name} · ${count} faces` }));
+    }
+  }
+  if (list.children.length) $('intro-text').after(list);
+  if (!collection) return all;
+  return all.map(h => ({ ...h, faces: h.faces.filter(f => byFace.get(f) === collection) }))
+    .filter(h => h.faces.length);
+}
 
 function buildHalls() {
   const main = $('halls');
@@ -415,12 +451,18 @@ function focusOpts() {
   const crop = state.crop ?? v.focusCrop;
   const mm = mmOf(hall, face, crop, state.layout);
   // Side by side, the stage is the space left between the bar and the label.
-  // Stacked, the stage grows to fit the display, so fit the width and let the
-  // display take up to 60% of the screen's height, leaving the name in view.
+  // Leave room for the toolbar, stage padding and name on a phone. A direct
+  // link may open while the site header above the clock is still visible.
   const stage = $('focus-stage').getBoundingClientRect();
-  const box = STACKED.matches
-    ? { w: stage.width, h: Math.max(180, innerHeight * 0.6) }
-    : { w: stage.width - 48, h: stage.height - 48 };
+  const box = { w: stage.width - 48, h: stage.height - 48 };
+  if (STACKED.matches) {
+    const root = $('focus');
+    const available = innerHeight - document.querySelector('.masthead').getBoundingClientRect().bottom;
+    const controls = $('focus-name').getBoundingClientRect().bottom - root.getBoundingClientRect().top
+      + root.scrollTop - canvas.getBoundingClientRect().height;
+    box.w = stage.width;
+    box.h = Math.max(128, Math.min(innerHeight * .6, available - controls - 14));
+  }
   const css = state.actual ? CSS_PX_PER_MM : fit(mm, box, v.focusMax);
   canvas.style.width = `${(mm.w * css).toFixed(1)}px`;
   canvas.style.aspectRatio = `${mm.w} / ${mm.h}`;
@@ -438,6 +480,7 @@ function openFocus(hall, face, { push = true, retry = false } = {}) {
   suspendHalls(true);
   const root = $('focus');
   root.hidden = false;
+  root.scrollTop = 0;
   root.dataset.hall = hall.id;
   document.body.classList.add('is-focused');
 
@@ -491,7 +534,7 @@ function closeFocus({ push = true } = {}) {
   $('focus-stage').replaceChildren();
   document.body.classList.remove('is-focused');
   suspendHalls(document.visibilityState === 'hidden');
-  if (push) history.pushState({}, '', location.pathname + location.hash);
+  if (push) history.pushState({}, '', location.pathname + (collection ? '?collection=' + collection : '') + location.hash);
   focus.returnTo?.focus?.({ preventScroll: false });
 }
 
@@ -542,8 +585,11 @@ async function main() {
   // its bottom edge, not its height: the site header above it scrolls away before the masthead sticks
   const setMh = () => {
     const root = document.documentElement.style;
-    root.setProperty('--mh', `${Math.round(mast.getBoundingClientRect().bottom)}px`);
+    const bottom = `${Math.round(mast.getBoundingClientRect().bottom)}px`;
+    const changed = root.getPropertyValue('--mh') !== bottom;
+    root.setProperty('--mh', bottom);
     root.setProperty('--mast-h', `${mast.offsetHeight}px`);
+    if (changed && focus.open && STACKED.matches) sizeFocus();
   };
   new ResizeObserver(setMh).observe(mast);
   addEventListener('scroll', setMh, { passive: true });
@@ -560,7 +606,7 @@ async function main() {
     $('intro-text').textContent = `The list of faces (manifest.json) could not be loaded: ${err.message}. Locally, run node tools/serve.mjs; for a static host, run node tools/build.mjs first.`;
     return;
   }
-  halls = manifest.halls;
+  halls = selectCollection(manifest.halls);
   version = manifest.version ?? '';
   for (const h of halls) hallById.set(h.id, h);
   makePool();

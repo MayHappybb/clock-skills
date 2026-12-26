@@ -349,10 +349,12 @@ function controlsFor(hall, face) {
     ['night', 'Night dimming', NIGHT, 'auto'],
     ['tear', 'Show tearing', 'check', false],
   ];
+  // Keep the face's own diffuser spacing selectable, including fractional millimetres.
+  const gaps = [...new Set([face.gap, 4, 6, 8, 12, 16, 24])].sort((a, b) => a - b);
   return [
     ['layout', 'Layout', face.layouts.map((k) => [k, hall.layouts[k].label]), face.layout],
     ['look', 'Diffuser', [['bare', 'Bare LEDs'], ['smoke', 'Smoked acrylic'], ['opal', 'Opal sheet']], face.look],
-    ['gap', 'Opal sheet gap', [4, 6, 8, 12, 16, 24].map((g) => [String(g), `${g} mm`]), String(face.gap)],
+    ['gap', 'Opal sheet gap', gaps.map((g) => [String(g), `${g} mm`]), String(face.gap)],
     ['room', 'Room', [['dark', 'Dark'], ['lit', 'Lit']], 'dark'],
     ['night', 'Night dimming', NIGHT, 'auto'],
   ];

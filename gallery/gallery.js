@@ -167,6 +167,9 @@ document.addEventListener('visibilitychange', () => {
   focus.worker?.postMessage({ type: 'suspend', on: hidden });
 });
 
+// Large LED panels can take several seconds per frame in software.
+const frameRateText = (fps) => fps > 0 && fps < 1 ? fps.toFixed(2) : fps.toFixed(0);
+
 /** Say so on the placard when a face is running slower than it was designed to. */
 function rate(tile, fps, ms) {
   if (!tile) return;
@@ -175,7 +178,7 @@ function rate(tile, fps, ms) {
   if (clock.paused) return;
   const slow = fps < tile.face.fps * 0.85 && clock.speed <= 1;
   tile.slowCount = slow ? (tile.slowCount ?? 0) + 1 : 0;
-  const text = tile.slowCount >= 2 ? `running at ${Math.round(fps)}` : '';
+  const text = tile.slowCount >= 2 ? `running at ${frameRateText(fps)}` : '';
   if (tile.rateEl.textContent !== text) tile.rateEl.textContent = text;
 }
 
@@ -460,7 +463,7 @@ function openFocus(hall, face, { push = true, retry = false } = {}) {
     if (worker !== focus.worker) return;
     if (m.type === 'stats') {
       const fps = m.fps[0]?.[1];
-      if (fps !== undefined && !clock.paused) $('focus-rate').textContent = `Showing ${Math.round(fps)} of ${face.fps} frames a second.`;
+      if (fps !== undefined && !clock.paused) $('focus-rate').textContent = `Showing ${frameRateText(fps)} of ${face.fps} frames a second.`;
     }
     if (m.type === 'error' && m.load && (focus.tries = (focus.tries ?? 1) + 1) <= LOAD_TRIES) return openFocus(hall, face, { push: false, retry: true });
     if (m.type === 'error') $('focus-rate').textContent = m.load ? 'This face could not be downloaded. Reload the page to try again.' : `This face stopped with an error: ${m.message}`;

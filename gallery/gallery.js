@@ -41,10 +41,13 @@ function setSpeed(speed) {
   clock.anchorSim = simNow(); clock.anchorWall = wallNow(); clock.speed = speed;
   broadcast();
 }
+function syncPauseButton() {
+  $('pause').textContent = clock.paused ? 'Play' : 'Pause';
+  $('pause').setAttribute('aria-pressed', String(clock.paused));
+}
 function setPaused(on) {
   clock.anchorSim = simNow(); clock.anchorWall = wallNow(); clock.paused = on;
-  $('pause').textContent = on ? 'Play' : 'Pause';
-  $('pause').setAttribute('aria-pressed', String(on));
+  syncPauseButton();
   broadcast();
 }
 
@@ -58,6 +61,7 @@ if (q.get('clock')) { const ms = todayAt(q.get('clock')); Object.assign(clock, {
 if (q.get('pause') === '1') clock.paused = true;
 
 function wireClock() {
+  syncPauseButton();
   $('pause').onclick = () => setPaused(!clock.paused);
   $('speed').onchange = () => setSpeed(Number($('speed').value));
   const turn = (unit) => {

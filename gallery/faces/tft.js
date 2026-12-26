@@ -21,7 +21,9 @@ export async function make(key, file, opts, canvas) {
   let L = null, full = null, active = null, surround = null;   // surround: the key it was painted for
 
   function configure(next) {
-    if (next.night !== undefined && next.night !== o.night) lcd = null;
+    // Resizing clears the canvas. Rebuild at the current instant even if
+    // the shared clock is paused and won't advance to another frame.
+    lastK = null; lcd = null; state = null;
     o = { ...o, ...next };
     L = layout(mod, { scale: o.scale, crop: o.crop });
     if (canvas.width !== L.width || canvas.height !== L.height) { canvas.width = L.width; canvas.height = L.height; }
